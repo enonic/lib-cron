@@ -444,6 +444,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#introduction">Introduction</a></li>
 <li><a href="#usage">Usage</a>
 <ul class="sectlevel2">
+<li><a href="#typescript">TypeScript</a></li>
 <li><a href="#schedule"><code>Schedule</code></a></li>
 <li><a href="#unschedule"><code>Unschedule</code></a></li>
 <li><a href="#reschedule"><code>Reschedule</code></a></li>
@@ -500,6 +501,34 @@ Versions 2.x target XP 8+.
 </div>
 </div>
 <div class="sect2">
+<h3 id="typescript"><a class="link" href="#typescript">TypeScript</a></h3>
+<div class="paragraph">
+<p>Type declarations are published as <code>@enonic-types/lib-cron</code>, generated from the library source so
+the version matches the jar:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">npm install --save-dev @enonic-types/lib-cron</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add it to both <code>types</code> and <code>paths</code> in <code>tsconfig.json</code> — the <code>types</code> entry is what types
+<code>require('/lib/cron')</code>, the <code>paths</code> entry is what resolves <code>import &#8230;&#8203; from '/lib/cron'</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-json" data-lang="json">{
+  "compilerOptions": {
+    "types": ["@enonic-types/global", "@enonic-types/lib-cron"],
+    "paths": {
+      "/lib/cron": ["./node_modules/@enonic-types/lib-cron"]
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
 <h3 id="schedule"><a class="link" href="#schedule"><code>Schedule</code></a></h3>
 <div class="paragraph">
 <p>Use the following code to schedule a task:</p>
@@ -528,7 +557,7 @@ Versions 2.x target XP 8+.
 <p><code><strong>cron</strong></code> (<em>string</em>) Cron-pattern (see <a href="https://en.wikipedia.org/wiki/Cron">UINX cron pattern</a>). Can&#8217;t be set with (<code><strong>fixedDelay</strong></code>/<code><strong>delay</strong></code>).</p>
 </li>
 <li>
-<p><code><strong>fixedDelay</strong></code> (<em>number</em>) The delay between the termination of one execution and the commencement of the next. Can&#8217;t be set with (<code><strong>cron</strong></code>).</p>
+<p><code><strong>fixedDelay</strong></code> (<em>number</em>) The delay between the termination of one execution and the commencement of the next. Required, and bigger than <code>0</code>, when <code><strong>cron</strong></code> is not set. Can&#8217;t be set with (<code><strong>cron</strong></code>).</p>
 </li>
 <li>
 <p><code><strong>delay</strong></code> (<em>number</em>) The time to delay first execution. Can&#8217;t be set with (<code><strong>cron</strong></code>).</p>
@@ -563,7 +592,7 @@ Versions 2.x target XP 8+.
 <p><code><strong>login</strong></code> (<em>string</em>) User login.</p>
 </li>
 <li>
-<p><code><strong>idProvider</strong></code> (<em>string</em>) Id provider containing the user.</p>
+<p><code><strong>idProvider</strong></code> (<em>string</em>) Id provider containing the user. Required when <code><strong>user</strong></code> is set.</p>
 </li>
 </ul>
 </div>
@@ -683,7 +712,7 @@ Versions 2.x target XP 8+.
 <p><code><strong>context</strong></code> (<em>object</em>) Contains information about task context(repo, branch, authInfo).</p>
 </li>
 <li>
-<p><code><strong>nextExecTime</strong></code> (<em>string</em>) Provides nearest time for next execution in ISO 8601 format.</p>
+<p><code><strong>nextExecTime</strong></code> (<em>string</em>) Provides nearest time for next execution in ISO 8601 format. Cron tasks only.</p>
 </li>
 </ul>
 </div>
@@ -695,11 +724,46 @@ Versions 2.x target XP 8+.
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-js" data-lang="js">var taskArray = cronLib.list();</code></pre>
+<pre class="highlight"><code class="language-js" data-lang="js">var result = cronLib.list();</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Result is an array of task mapper objects, described above.</p>
+<p><strong>Parameters</strong></p>
+</div>
+<div class="paragraph">
+<p>The list function optionally takes a parameter object with a name filter:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>options</code> (<em>object</em>) Parameters to list tasks.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code><strong>pattern</strong></code> (<em>string</em>) Regular expression the task name must match in full. Leave it empty to
+list every task.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Result</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>result</code> (<em>object</em>)</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code><strong>jobs</strong></code> (<em>object[]</em>) Task mapper objects, described above, in the order they were scheduled.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -846,7 +910,7 @@ task == { "name": "myTask",
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-09-07 13:02:15 UTC
+Last updated 2026-12-13 11:09:19 UTC
 </div>
 </div>
 </body>
