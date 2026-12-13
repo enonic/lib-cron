@@ -1,7 +1,8 @@
 # @enonic-types/lib-cron
 
 TypeScript declarations for [lib-cron](https://github.com/enonic/lib-cron), the Enonic XP cron
-library. They are published with every release, so the version matches the jar.
+library. They are generated from the library source on every release, so the version matches the
+jar.
 
 ## Setup
 
